@@ -15,6 +15,8 @@ import { Preview } from "./preview";
 import { AxolotlStickers } from "./axolotl-stickers";
 import { CatStickers } from "./cat-stickers";
 import { PandaStickers } from "./panda-stickers";
+// PERUBAHAN: Import komponen BirthdayStickers
+import { BirthdayStickers } from "./BirthdayStickers";
 
 function EditorContent() {
   const { photostrip, background, filter, dateEnabled, stickers, title, subtitle } =
@@ -156,7 +158,7 @@ function EditorContent() {
               </div>
             ))}
             
-            {/* PERUBAHAN: Judul dan Subjudul dikeluarkan dari kotak putih */}
+            {/* Judul dan Subjudul di luar kotak putih */}
             {(title || subtitle) && (
               <div className="w-full flex flex-col items-center justify-center mt-2 gap-1 text-center">
                 {title && (
@@ -173,7 +175,7 @@ function EditorContent() {
               </div>
             )}
 
-            {/* PERUBAHAN: Kotak putih sekarang khusus hanya untuk Date (Tanggal) */}
+            {/* Kotak putih khusus Tanggal */}
             {dateEnabled && (
               <div className="bg-white w-full py-1.5 rounded-sm mt-1">
                 <p className="font-believe-heart text-black text-center text-xs md:text-sm">
@@ -187,9 +189,11 @@ function EditorContent() {
             )}
             
           </div>
+          {/* RENDER STIKER: Pastikan BirthdayStickers ada di sini */}
           {stickers === "axolotl" && <AxolotlStickers />}
           {stickers === "cat" && <CatStickers />}
           {stickers === "panda" && <PandaStickers />}
+          {stickers === "birthday" && <BirthdayStickers />}
         </div>
       </div>
       <Filters />

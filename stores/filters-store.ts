@@ -5,8 +5,7 @@ export type FiltersState = {
   background: string;
   filter: string;
   dateEnabled: boolean;
-  stickers: "axolotl" | "cat" | "panda" | null;
-  // PERUBAHAN: Menambahkan state untuk judul dan subjudul
+  stickers: "axolotl" | "cat" | "panda" | "birthday" | null;
   title: string;
   subtitle: string;
 };
@@ -16,8 +15,7 @@ export type FiltersActions = {
   setBackground: (background: string) => void;
   setFilter: (filter: string) => void;
   setDateEnabled: () => void;
-  setStickers: (stickers: "axolotl" | "cat" | "panda" | null) => void;
-  // PERUBAHAN: Menambahkan action (fungsi) untuk mengubah judul dan subjudul
+  setStickers: (stickers: "axolotl" | "cat" | "panda" | "birthday" | null) => void;
   setTitle: (title: string) => void;
   setSubtitle: (subtitle: string) => void;
 };

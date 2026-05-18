@@ -13,6 +13,7 @@ import Image from "next/image";
 import { AxolotlStickers } from "./axolotl-stickers";
 import { CatStickers } from "./cat-stickers";
 import { PandaStickers } from "./panda-stickers";
+import { BirthdayStickers } from "./BirthdayStickers";
 
 type Props = {
   background: string;
@@ -21,7 +22,7 @@ type Props = {
   filter: string;
   images: string[];
   dateEnabled: boolean;
-  stickers: "axolotl" | "cat" | "panda" | null;
+  stickers: "axolotl" | "cat" | "panda" | "birthday" | null;
   title?: string;
   subtitle?: string;
 };
@@ -110,6 +111,7 @@ export const Preview = ({
           {stickers === "axolotl" && <AxolotlStickers />}
           {stickers === "cat" && <CatStickers />}
           {stickers === "panda" && <PandaStickers />}
+          {stickers === "birthday" && <BirthdayStickers />}
         </div>
       </DialogContent>
     </Dialog>
