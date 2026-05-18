@@ -22,6 +22,8 @@ type Props = {
   images: string[];
   dateEnabled: boolean;
   stickers: "axolotl" | "cat" | "panda" | null;
+  title?: string;
+  subtitle?: string;
 };
 
 export const Preview = ({
@@ -32,11 +34,12 @@ export const Preview = ({
   photostrip,
   dateEnabled,
   stickers,
+  title,
+  subtitle,
 }: Props) => {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        {/* Warna tombol diubah agar senada dengan tema Zahra Photobooth */}
         <Button className="bg-[#3b3b3b] hover:bg-black text-white px-8 py-6 text-xl font-bold">
           <Eye className="mr-2" /> Preview
         </Button>
@@ -59,7 +62,6 @@ export const Preview = ({
               boxShadow: getInsetShadow(background),
             }}
           >
-            {/* PERUBAHAN: Menghapus .slice(0, 3) agar menampilkan semua foto sesuai setting frame */}
             {images.map((image, index) => (
               <div key={index} className="relative h-[180px] w-[240px]">
                 <Image
@@ -73,15 +75,37 @@ export const Preview = ({
                 />
               </div>
             ))}
-            {dateEnabled && (
-              <p className="font-believe-heart bg-white text-center text-sm md:text-base py-1 rounded-sm mt-2">
-                {new Date().toLocaleDateString("en-US", {
-                  month: "long",
-                  day: "numeric",
-                  year: "numeric",
-                })}
-              </p>
+
+            {/* PERUBAHAN: Judul dan Subjudul dikeluarkan dari kotak putih */}
+            {(title || subtitle) && (
+              <div className="w-full flex flex-col items-center justify-center mt-2 gap-1 text-center">
+                {title && (
+                  <h2 className={`font-bold text-2xl md:text-3xl tracking-wide leading-none ${photostrip === "#000" ? "text-white" : "text-black"}`}>
+                    {title}
+                  </h2>
+                )}
+                
+                {subtitle && (
+                  <p className={`text-sm md:text-base font-medium leading-tight ${photostrip === "#000" ? "text-gray-200" : "text-gray-800"}`}>
+                    {subtitle}
+                  </p>
+                )}
+              </div>
             )}
+
+            {/* PERUBAHAN: Kotak putih sekarang khusus hanya untuk Date (Tanggal) */}
+            {dateEnabled && (
+              <div className="bg-white w-full py-1.5 rounded-sm mt-1">
+                <p className="font-believe-heart text-black text-center text-xs md:text-sm">
+                  {new Date().toLocaleDateString("en-US", {
+                    month: "long",
+                    day: "numeric",
+                    year: "numeric",
+                  })}
+                </p>
+              </div>
+            )}
+
           </div>
           {stickers === "axolotl" && <AxolotlStickers />}
           {stickers === "cat" && <CatStickers />}

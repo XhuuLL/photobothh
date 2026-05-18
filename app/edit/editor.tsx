@@ -17,13 +17,12 @@ import { CatStickers } from "./cat-stickers";
 import { PandaStickers } from "./panda-stickers";
 
 function EditorContent() {
-  const { photostrip, background, filter, dateEnabled, stickers } =
+  const { photostrip, background, filter, dateEnabled, stickers, title, subtitle } =
     useFiltersStore((store) => store);
   const { images } = useImagesStore((store) => store);
   const elementRef = useRef<HTMLDivElement>(null);
   const searchParams = useSearchParams();
 
-  // Ambil data URL untuk tombol Retake, fallback ke jumlah foto aktual jika params tidak ada
   const mode = searchParams.get("mode") || "camera";
   const duration = searchParams.get("duration") || "5";
   const frameCount = parseInt(searchParams.get("frame") || images.length.toString() || "3", 10);
@@ -31,7 +30,6 @@ function EditorContent() {
   const downloadImage = async () => {
     if (!elementRef.current) return;
 
-    // Add loading indicator
     const loadingIndicator = document.createElement("div");
     loadingIndicator.textContent = "Generating image...";
     loadingIndicator.style.position = "fixed";
@@ -46,31 +44,26 @@ function EditorContent() {
     document.body.appendChild(loadingIndicator);
 
     try {
-      // Make sure all fonts are loaded
       await document.fonts.ready;
 
-      // Make sure all images are loaded
       const imgElements = elementRef.current.querySelectorAll("img");
       await Promise.all(
         Array.from(imgElements).map((img) => {
           if (img.complete) return Promise.resolve();
           return new Promise((resolve) => {
             img.onload = resolve;
-            img.onerror = resolve; // Continue even if image fails
-            // Set a timeout to resolve after 3 seconds regardless
+            img.onerror = resolve;
             setTimeout(resolve, 3000);
           });
         }),
       );
 
-      // Add explicit timeout to detect silent failures
       const timeoutPromise = new Promise((_, reject) =>
         setTimeout(() => reject(new Error("Dom-to-image timed out")), 10000),
       );
 
-      const scale = 2; // Double the size
+      const scale = 2;
 
-      // Create options object
       const options = {
         height: elementRef.current.offsetHeight * scale,
         width: elementRef.current.offsetWidth * scale,
@@ -82,7 +75,6 @@ function EditorContent() {
         },
       };
 
-      // Race the actual operation against the timeout
       const dataUrl = await Promise.race([
         domtoimage.toPng(elementRef.current, {
           bgcolor: background,
@@ -94,7 +86,6 @@ function EditorContent() {
         timeoutPromise,
       ]) as string;
 
-      // Check if we got a valid data URL
       if (
         !dataUrl ||
         typeof dataUrl !== "string" ||
@@ -103,7 +94,6 @@ function EditorContent() {
         throw new Error("Invalid data URL returned");
       }
 
-      // Create download link
       const link = document.createElement("a");
       link.download = "xhuullbooth-photostrip.png";
       link.href = dataUrl;
@@ -118,7 +108,6 @@ function EditorContent() {
         "Failed to generate image. Please refresh your page or use a different browser.",
       );
     } finally {
-      // Remove loading indicator
       document.body.removeChild(loadingIndicator);
     }
   };
@@ -132,7 +121,6 @@ function EditorContent() {
       <div className="space-y-3 rounded-xl border border-black p-5">
         <p className="md:text-2xl">Take a picture first!</p>
         <Button asChild className="w-full md:text-xl">
-          {/* Mempertahankan parameter saat kembali ke kamera */}
           <Link href={`/camera?mode=${mode}&duration=${duration}&frame=${frameCount}`}>Camera</Link>
         </Button>
       </div>
@@ -154,7 +142,6 @@ function EditorContent() {
               boxShadow: getInsetShadow(background),
             }}
           >
-            {/* PERUBAHAN UTAMA: slice menyesuaikan jumlah frame dinamis */}
             {images.slice(0, frameCount).map((image, index) => (
               <div key={index} className="relative h-[180px] w-[240px]">
                 <Image
@@ -168,15 +155,37 @@ function EditorContent() {
                 />
               </div>
             ))}
-            {dateEnabled && (
-              <p className="font-believe-heart bg-white text-center text-sm md:text-base py-1 rounded-sm mt-2">
-                {new Date().toLocaleDateString("en-US", {
-                  month: "long",
-                  day: "numeric",
-                  year: "numeric",
-                })}
-              </p>
+            
+            {/* PERUBAHAN: Judul dan Subjudul dikeluarkan dari kotak putih */}
+            {(title || subtitle) && (
+              <div className="w-full flex flex-col items-center justify-center mt-2 gap-1 text-center">
+                {title && (
+                  <h2 className={`font-bold text-2xl md:text-3xl tracking-wide leading-none ${photostrip === "#000" ? "text-white" : "text-black"}`}>
+                    {title}
+                  </h2>
+                )}
+                
+                {subtitle && (
+                  <p className={`text-sm md:text-base font-medium leading-tight ${photostrip === "#000" ? "text-gray-200" : "text-gray-800"}`}>
+                    {subtitle}
+                  </p>
+                )}
+              </div>
             )}
+
+            {/* PERUBAHAN: Kotak putih sekarang khusus hanya untuk Date (Tanggal) */}
+            {dateEnabled && (
+              <div className="bg-white w-full py-1.5 rounded-sm mt-1">
+                <p className="font-believe-heart text-black text-center text-xs md:text-sm">
+                  {new Date().toLocaleDateString("en-US", {
+                    month: "long",
+                    day: "numeric",
+                    year: "numeric",
+                  })}
+                </p>
+              </div>
+            )}
+            
           </div>
           {stickers === "axolotl" && <AxolotlStickers />}
           {stickers === "cat" && <CatStickers />}
@@ -193,6 +202,8 @@ function EditorContent() {
           photostrip={photostrip}
           dateEnabled={dateEnabled}
           stickers={stickers}
+          title={title}
+          subtitle={subtitle}
         />
 
         <Button
@@ -206,7 +217,6 @@ function EditorContent() {
           variant="destructive"
           className="px-8 py-6 text-xl font-bold"
         >
-          {/* PERUBAHAN UTAMA: Retake mem-pass kembali parameter agar settingan tidak hilang */}
           <Link href={`/camera?mode=${mode}&duration=${duration}&frame=${frameCount}`}>
             <Camera className="mr-2" /> Retake Photo
           </Link>
