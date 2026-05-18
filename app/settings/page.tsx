@@ -50,8 +50,9 @@ function SettingsContent() {
     mode === "camera" ? !duration || !frame : !frame;
 
   return (
-    <main className="min-h-screen flex flex-col justify-between px-6 md:px-10 xl:px-16 py-8 overflow-hidden bg-[#efe4d1]">
-
+    <main className="min-h-screen flex flex-col justify-between px-6 md:px-10 xl:px-16 py-8 overflow-hidden">
+      {/* PERUBAHAN: Class bg-[#efe4d1] dihapus agar mengikuti warna global */}
+      
       {/* TITLE */}
       <div className="pt-4">
         <h1 className="text-center uppercase font-black tracking-wide text-black text-4xl md:text-5xl xl:text-6xl">

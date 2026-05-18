@@ -105,7 +105,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${sail.variable} ${misoRegular.variable} ${believeHeart.variable} font-miso bg-vintage-gold/25 grid min-h-dvh grid-rows-[auto_1fr_auto] antialiased`}
+        className={`${sail.variable} ${misoRegular.variable} ${believeHeart.variable} font-miso bg-background grid min-h-dvh grid-rows-[auto_1fr_auto] antialiased`}
       >
         <Header />
         <FiltersStoreProvider>
