@@ -24,7 +24,7 @@ export default function Home() {
             >
               <Link href="/tutorial">START</Link>
             </Button>
-            <p className="text-sm font-bold text-gray-700">Beta v0.4</p>
+            <p className="text-sm font-bold text-gray-700">Beta v0.0</p>
           </div>
 
           <div className="mt-10 text-[10px] md:text-xs font-bold text-gray-600 tracking-widest uppercase">
