@@ -175,7 +175,7 @@ function ImageUploaderContent() {
         <div className="mb-8 flex flex-wrap justify-center gap-6">
           {Array.from({ length: frameCount }).map((_, index) => {
             const image = images[index];
-            const isRequired = index === images.length; // Highlight kotak yang harus diisi selanjutnya
+            const isRequired = index === images.length;
 
             return (
               <Card
